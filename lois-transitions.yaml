@@ -1,0 +1,168 @@
+# Grammaire de transitions cognitives.
+#
+# Les lois sont generales: elles decrivent les transitions admissibles par
+# registre. Les noms concrets des modules, par exemple XGB ou Threshold_R,
+# appartiennent au graphe; le compilateur les valide via leur registre.
+
+registres:
+  ontology:
+    iota:
+      - entrees: [O]
+        sorties: [phi]
+    h:
+      - entrees: [phi]
+        sorties: [eta]
+
+  phenomenal:
+    Union:
+      - entrees: [eta'_s]
+        sorties: [eta_bar]
+      - entrees: [eta, eta'_s, eta'_A]
+        sorties: [eta_bar]
+
+  perception:
+    Per:
+      - entrees: [eta_bar]
+        sorties: [alpha]
+      - entrees: [eta]
+        sorties: [alpha]
+      - entrees: [eta'_s]
+        sorties: [alpha]
+      - entrees: [eta'_A]
+        sorties: [alpha]
+
+  cognition:
+    Cog:
+      - entrees: [alpha]
+        sorties: [beta]
+      - entrees: [alpha+]
+        sorties: [beta]
+      - entrees: [beta+]
+        sorties: [beta]
+    Gen:
+      - entrees: [beta, S]
+        sorties: [eta'_s]
+      - entrees: [beta+, S]
+        sorties: [eta'_s]
+
+  automatisme:
+    Pi:
+      - entrees: [alpha+]
+        sorties: [beta]
+      - entrees: [beta+]
+        sorties: [beta]
+      - entrees: [alpha+, beta+]
+        sorties: [beta]
+      - entrees: [alpha+, beta+, gamma+]
+        sorties: [beta]
+
+  action:
+    Act:
+      - entrees: [beta]
+        sorties: [gamma]
+
+  reflexe:
+    R:
+      - entrees: [alpha, f]
+        sorties: [gamma]
+      - entrees: [alpha, alpha]
+        sorties: [gamma]
+      - entrees: [beta, f]
+        sorties: [gamma]
+      - entrees: [m]
+        sorties: [m]
+
+  memory:
+    overwrite:
+      - entrees: [M, eta_bar]
+        sorties: [M]
+    append:
+      - entrees: [M, eta_bar]
+        sorties: [M]
+      - entrees: [M, eta'_s]
+        sorties: [M]
+      - entrees: [M, gamma]
+        sorties: [M]
+    read:
+      - entrees: [M]
+        sorties: [eta_bar]
+
+  state:
+    Xi:
+      - entrees: [S, eta_bar]
+        sorties: [S]
+
+  homeostasie:
+    H_adjust:
+      - entrees: [m]
+        sorties: [vartheta]
+    H_config:
+      - entrees: [S, xi]
+        sorties: [vartheta]
+    J_homeo:
+      - entrees: [S, beta, gamma, xi]
+        sorties: [m]
+    V_homeo:
+      - entrees: [S, beta, xi]
+        sorties: [m]
+    Q_homeo:
+      - entrees: [S, beta, gamma, xi]
+        sorties: [m]
+
+  critique:
+    Critic:
+      - entrees: [gamma+, alpha]
+        sorties: [m]
+      - entrees: [eta'_s, alpha]
+        sorties: [m]
+      - entrees: [beta, alpha]
+        sorties: [m]
+
+modules:
+  perception: Per
+  cognition: Cog
+  action: Act
+  automatisme: Pi
+  reflexe: R
+  memory: M
+  STM: M
+  LTM: M
+  critique: C
+
+controle:
+  - source: vartheta
+    cible: Per
+  - source: vartheta
+    cible: Cog
+  - source: vartheta
+    cible: Act
+  - source: vartheta
+    cible: Pi
+  - source: vartheta
+    cible: R
+  - source: vartheta
+    cible: M
+  - source: vartheta
+    cible: C
+
+interdits:
+  - source: O
+    cible: alpha
+  - source: O
+    cible: beta
+  - source: O
+    cible: gamma
+  - source: phi
+    cible: beta
+  - source: phi
+    cible: gamma
+  - source: eta
+    cible: beta
+  - source: eta
+    cible: gamma
+  - source: alpha
+    cible: gamma
+  - source: m
+    cible: gamma
+  - source: vartheta
+    cible: gamma

@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+interactive_*.html
+clean_*.png
+graph_registres*_pdf/
